@@ -32,7 +32,7 @@ traveler_api = factory.get_traveler_api()
 traveler_id = '624dfcb76dfbee55357d3197'
 traveler = traveler_api.get_traveler_by_id(traveler_id)
 
-# See next section for getting input names instructions. Mapper will be some sample code with values 
+# See next section for getting input names instructions. Mapper will be some sample input names with values 
 
 # The traveler can have various input types, see examples below with some sample data. 
 mapper = {
@@ -67,7 +67,7 @@ for input_name in mapper.keys():
 
 ## Getting the input names
 Here are some ways I recommend fetching the names of the input in the traveler.
-1. (Recommended) By fetching it out of the User defined key. However will not always work if the user defined keys were not specified during form design. 
+1. By fetching it out of the User defined key. However will not always work if the user defined keys were not specified during form design. 
 ```python
 mapping = traveler.mapping
 udk_info = "Input Name: %s \nUser Defined Key:%s"
