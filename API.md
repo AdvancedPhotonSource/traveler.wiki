@@ -58,6 +58,7 @@ mapper = {
     'b85a6fd7': 'some-email@anl.gov'    
 }
 
+# Update the traveler using the input names and values
 for input_name in mapper.keys():
     input_value = mapper[input_name]
     dataOpts = TravelerDataOptions(name=input_name, value=input_value)
