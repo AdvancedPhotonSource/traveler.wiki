@@ -68,9 +68,18 @@ for input_name in mapper.keys():
 Here are some ways I recommend fetching the names of the input in the traveler.
 1. (Recommended) By fetching it out of the User defined key. However will not always work if the user defined keys were not specified during form design. 
 ```python
+mapping = traveler.mapping
+udk_info = "Input Name: %s \nUser Defined Key:%s"
+for udk in mapping.keys():
+    print(udk_info % (mapping[udk], udk))
 ```
 2. By fetching it out of the labels. This can sometimes be helpful if the labels are meaningful enough. 
 ```python
+labels = traveler.labels
+
+label_info = "Input Name: %s \nLabel:%s"
+for label in labels.keys():
+    print(label_info % (label, labels[label]))
 ```
 3. By using the web browser developer tools inspect tool. The name is the attribute the is needed for the script to work. See examples below. 
 ```html
