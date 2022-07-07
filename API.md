@@ -63,6 +63,11 @@ for input_name in mapper.keys():
     input_value = mapper[input_name]
     dataOpts = TravelerDataOptions(name=input_name, value=input_value)
     result = traveler_api.update_traveler_data(traveler_id, dataOpts)
+
+# Upload a file to a file upload input
+file_upload_input_name = "d5fda46a"
+file_upload_file_path = "/file/path/notes.txt"
+upload_result = traveler_api.update_traveler_data_upload(traveler_id, name=file_upload_input_name, file_name=file_upload_file_path)
 ```
 
 ## Getting the input names
