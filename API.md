@@ -94,3 +94,28 @@ for label in labels.keys():
 ```
 
 NOTE:  These names will be the same between traveler instances unless the input was removed and re-created on the form and you have traveler instances of different versions. 
+
+# Downloading Files using API
+
+Below are instructions to get started with downloading files from eTraveler using API. By default the files are downloaded into a systems temp directory. On Linux systems that is `/tmp/`. This can be changed by providing optional parameter when initializing api factory: `TravelerApiFactory(download_directory='/some/path/for/files')`
+
+```python
+from travelerApi.models.traveler_data_options import TravelerDataOptions
+
+traveler_api = factory.get_traveler_api()
+data_api = factory.get_data_api()
+
+traveler_id = '64de164c55ce505b0dd76f56'
+
+datas = travelerApi.get_traveler_data_by_traveler_id(traveler_id)
+
+for data in datas:
+    data_id = data.id
+    if data.input_type == 'file':        
+        file_data = dataApi.get_data_by_id(data_id)
+        tmp_file_path = dataApi.get_file_by_data_id(data_id)
+        # Path of downloaded file
+        print(tmp_file_path)
+        # Metadata about the file upload
+        print(file_data)
+```
